@@ -67,6 +67,7 @@ install -m 0755 -vp usr/lib/wifiman-desktop/wireguard-go %{buildroot}%{_prefix}/
 install -m 0644 -vp usr/lib/wifiman-desktop/.env %{buildroot}%{_prefix}/lib/wifiman-desktop/
 
 install -m 0644 -vpD usr/lib/wifiman-desktop/wifiman-desktop.service %{buildroot}%{_unitdir}/%{name}.service
+install -m 0644 -vpD systemd/wifiman-desktop-state.conf %{buildroot}%{_unitdir}/%{name}.service.d/state.conf
 
 install -m 0644 -vpD selinux/%{modulename}.pp.bz2 %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype}/%{modulename}.pp.bz2
 
@@ -98,6 +99,8 @@ fi
 %attr(755, root, root) %{_prefix}/lib/wifiman-desktop/wireguard-go
 %attr(755, root, root) %{_bindir}/wifiman-desktop
 %attr(644, root, root) %{_unitdir}/%{name}.service
+%dir %{_unitdir}/%{name}.service.d
+%attr(644, root, root) %{_unitdir}/%{name}.service.d/state.conf
 %attr(644, root, root) %{_datadir}/applications/wifiman-desktop.desktop
 %attr(644, root, root) %{_datadir}/icons/hicolor/*/apps/wifiman-desktop.png
 %attr(644, root, root) %{_datadir}/selinux/packages/%{selinuxtype}/%{modulename}.pp.bz2
