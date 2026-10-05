@@ -6,7 +6,7 @@
 
 Name:          wifiman-desktop
 Version:       1.3.0
-Release:       2
+Release:       3
 Summary:       Discover devices and access Teleport VPNs
 License:       LicenseRef-Proprietary AND MIT AND GPL-2.0-only
 Vendor:        Ubiquiti Inc. <monitoring@wifiman.com>
@@ -107,6 +107,15 @@ fi
 %ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/%{selinuxtype}/active/modules/200/%{modulename}
 
 %changelog
+* Mon Oct 05 2026 Charles LESECQ <charles@lesecq.eu> 1.3.0-3
+- fix(systemd): run daemon from writable state directory (charles@lesecq.eu)
+- docs: document automated release flow (charles@lesecq.eu)
+- ci: tag and release automatically on spec version bump (charles@lesecq.eu)
+- ci: open PR when the upstream manifest has a new version (charles@lesecq.eu)
+- fix(spec): download upstream deb from desktop.wifiman.com (charles@lesecq.eu)
+- docs: link README install instructions to the latest release
+  (charles@lesecq.eu)
+
 * Mon Oct 05 2026 Charles LESECQ <charles@lesecq.eu> 1.3.0-2
 - docs: move Copr to coles/wifiman-desktop and document GitHub releases
   (charles@lesecq.eu)
