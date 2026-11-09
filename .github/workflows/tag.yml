@@ -48,10 +48,17 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          tito tag --keep-version --accept-auto-changelog
 
           # GITHUB_TOKEN pushes don't trigger workflows, so build.yml is called below instead
-          git push --follow-tags origin HEAD:main
+          if [ "$(cut -d' ' -f1 .tito/packages/wifiman-desktop)" = "$version" ]; then
+            # tito tag already ran locally but its tag was never pushed: recreate it on that commit
+            commit=$(git log -1 --format=%H -- .tito/packages/wifiman-desktop)
+            git tag -a "$tag" -m "Tagging package [wifiman-desktop] version [$tag] in directory [./]." "$commit"
+          else
+            tito tag --keep-version --accept-auto-changelog
+            git push origin HEAD:main
+          fi
+          git push origin "refs/tags/$tag"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
   release:
