@@ -17,8 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          token: ${{ secrets.PR_TOKEN || github.token }}
 
       - name: Compare manifest with spec
         id: check
@@ -58,31 +56,20 @@ jobs:
 
       - name: Open pull request
         if: steps.check.outputs.update == 'true'
-        env:
+        uses: peter-evans/create-pull-request@v8
+        with:
           # GITHUB_TOKEN-created PRs don't trigger build.yml; set PR_TOKEN to a PAT to get CI on the PR
-          GH_TOKEN: ${{ secrets.PR_TOKEN || github.token }}
-          VERSION: ${{ steps.check.outputs.version }}
-          PUB_DATE: ${{ steps.check.outputs.pub_date }}
-          URL: ${{ steps.check.outputs.url }}
-          SHA256: ${{ steps.check.outputs.sha256 }}
-        run: |
-          branch=auto/update-wifiman-desktop
-          title="feat: update to WiFiman Desktop $VERSION"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$branch"
-          git commit -am "$title"
-          git push --force origin "$branch"
+          token: ${{ secrets.PR_TOKEN || github.token }}
+          branch: auto/update-wifiman-desktop
+          delete-branch: true
+          commit-message: 'feat: update to WiFiman Desktop ${{ steps.check.outputs.version }}'
+          title: 'feat: update to WiFiman Desktop ${{ steps.check.outputs.version }}'
+          body: |
+            Upstream manifest reports a new version.
 
-          if [ -n "$(gh pr list --head "$branch" --json number -q '.[].number')" ]; then
-            gh pr edit "$branch" --title "$title"
-            exit 0
-          fi
-          printf '%s\n' \
-            'Upstream manifest reports a new version.' '' \
-            "- Version: \`$VERSION\`" \
-            "- Published: $PUB_DATE" \
-            "- Package: $URL" \
-            "- SHA-256 (verified): \`$SHA256\`" '' \
-            'Merging tags and publishes the release automatically (tag.yml).' > body.md
-          gh pr create --head "$branch" --base main --title "$title" --body-file body.md
+            - Version: `${{ steps.check.outputs.version }}`
+            - Published: ${{ steps.check.outputs.pub_date }}
+            - Package: ${{ steps.check.outputs.url }}
+            - SHA-256 (verified): `${{ steps.check.outputs.sha256 }}`
+
+            Merging tags and publishes the release automatically (tag.yml).
