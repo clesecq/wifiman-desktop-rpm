@@ -24,7 +24,7 @@ jobs:
       - name: Install tito
         run: dnf install -y --setopt=install_weak_deps=False tito rpm-build git
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 

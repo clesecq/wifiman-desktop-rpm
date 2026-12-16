@@ -16,7 +16,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Compare manifest with spec
         id: check
@@ -56,7 +56,7 @@ jobs:
 
       - name: Open pull request
         if: steps.check.outputs.update == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           # GITHUB_TOKEN-created PRs don't trigger build.yml; set PR_TOKEN to a PAT to get CI on the PR
           token: ${{ secrets.PR_TOKEN || github.token }}
