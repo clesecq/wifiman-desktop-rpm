@@ -107,6 +107,17 @@ fi
 %ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/%{selinuxtype}/active/modules/200/%{modulename}
 
 %changelog
+* Wed Dec 16 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+- feat: update to WiFiman Desktop 1.3.3 (#1) (41898282+github-
+  actions[bot]@users.noreply.github.com)
+- Revert "ci: open update PR with git and gh instead of create-pull-request"
+  (charles@lesecq.eu)
+- ci: open update PR with git and gh instead of create-pull-request
+  (charles@lesecq.eu)
+- ci: bump GitHub Actions to latest majors (charles@lesecq.eu)
+- ci: push release tag explicitly and recover unpushed tito tags
+  (charles@lesecq.eu)
+
 * Mon Oct 05 2026 Charles LESECQ <charles@lesecq.eu> 1.3.0-3
 - fix(systemd): run daemon from writable state directory (charles@lesecq.eu)
 - docs: document automated release flow (charles@lesecq.eu)
